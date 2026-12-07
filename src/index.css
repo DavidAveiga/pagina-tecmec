@@ -1,0 +1,300 @@
+@import "tailwindcss";
+
+/* Fuente AirntQuantum con fallback automático a Orbitron si el archivo local no está en public/fonts/ */
+@font-face {
+  font-family: 'AirntQuantum';
+  src:
+    local('AirntQuantum'),
+    local('Airnt Quantum'),
+    url('/fonts/Airnt-Quantum.woff2') format('woff2'),
+    url('/fonts/Airnt-Quantum.otf') format('opentype'),
+    url('/fonts/AirntQuantum.ttf') format('truetype');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --tecmec-dark: #1c1d1d;
+    --tecmec-red: #bf1619;
+    --tecmec-white: #ffffff;
+  }
+
+  html,
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #ffffff;
+    color: #1c1d1d;
+    overflow-x: clip;
+  }
+
+  h1, h2, .font-title {
+    font-family: 'AirntQuantum', 'Orbitron', system-ui, sans-serif;
+    letter-spacing: 0.02em;
+  }
+
+  h3, h4, .font-heading {
+    font-family: 'Orbitron', 'Inter', system-ui, sans-serif;
+  }
+}
+
+/* Estética Liquid Cristal (Liquid Glass) */
+.liquid-glass {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.08) 55%,
+    rgba(255, 255, 255, 0.16) 100%
+  );
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.32),
+    inset 0 1px 1px rgba(255, 255, 255, 0.45),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.1);
+}
+
+.liquid-glass-light {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(255, 255, 255, 0.62) 100%
+  );
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 10px 32px rgba(28, 29, 29, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.liquid-crystal-dropdown {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(255, 255, 255, 0.38) 100%
+  );
+  backdrop-filter: blur(28px) saturate(185%);
+  -webkit-backdrop-filter: blur(28px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    0 18px 44px rgba(28, 29, 29, 0.16),
+    inset 0 1px 1px rgba(255, 255, 255, 0.85),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.25);
+}
+
+.liquid-glass-dark {
+  background: linear-gradient(
+    135deg,
+    rgba(14, 15, 16, 0.86) 0%,
+    rgba(28, 29, 29, 0.72) 100%
+  );
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 14px 38px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.liquid-glass-btn {
+  background: linear-gradient(
+    135deg,
+    rgba(14, 15, 16, 0.88) 0%,
+    rgba(28, 29, 29, 0.74) 100%
+  );
+  backdrop-filter: blur(18px) saturate(170%);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+.liquid-glass-btn:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0.96) 0%,
+    rgba(28, 29, 29, 0.92) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Pop-Up dinámico para modales */
+@keyframes tecmecPopUp {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translateY(16px);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.015) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-popup {
+  animation: tecmecPopUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Desplegables fluidos: anima opacidad y desenfoque sobre el mismo elemento sin saltos */
+@keyframes slideDownFade {
+  0% {
+    opacity: 0;
+    backdrop-filter: blur(0px) saturate(100%);
+    -webkit-backdrop-filter: blur(0px) saturate(100%);
+    transform: translateY(-6px);
+  }
+  100% {
+    opacity: 1;
+    backdrop-filter: blur(28px) saturate(185%);
+    -webkit-backdrop-filter: blur(28px) saturate(185%);
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-down {
+  animation: slideDownFade 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes subPanelFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-subpanel-fade {
+  animation: subPanelFade 0.24s ease-out;
+}
+
+/* Barrido luminoso rojo de izquierda a derecha sobre cinta oscura */
+@keyframes redLightSweep {
+  0% {
+    left: -28%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    left: 112%;
+    opacity: 0;
+  }
+}
+
+.animate-red-light-sweep {
+  position: absolute;
+  top: -15%;
+  bottom: -15%;
+  width: 26%;
+  pointer-events: none;
+  transform: skewX(-20deg);
+  background: linear-gradient(
+    90deg,
+    rgba(191, 22, 25, 0) 0%,
+    rgba(191, 22, 25, 0.45) 30%,
+    rgba(191, 22, 25, 0.95) 50%,
+    rgba(191, 22, 25, 0.45) 70%,
+    rgba(191, 22, 25, 0) 100%
+  );
+  box-shadow: 0 0 36px rgba(191, 22, 25, 0.65);
+  animation: redLightSweep 1.35s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
+
+/* Cintas infinitas sin pausas ni espacios */
+@keyframes marqueeLeftToRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+@keyframes marqueeRightToLeft {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-ltr {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marqueeLeftToRight 38s linear infinite;
+}
+
+.marquee-rtl {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marqueeRightToLeft 34s linear infinite;
+}
+
+@keyframes gearSpinCW {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gearSpinCCW {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.gear-spin-cw-slow {
+  animation: gearSpinCW 16s linear infinite;
+}
+
+.gear-spin-ccw-slow {
+  animation: gearSpinCCW 16s linear infinite;
+}
+
+.gear-spin-cw-med {
+  animation: gearSpinCW 11s linear infinite;
+}
+
+.gear-spin-ccw-med {
+  animation: gearSpinCCW 11s linear infinite;
+}
+
+.gear-spin-cw-fast {
+  animation: gearSpinCW 7.5s linear infinite;
+}
+
+.gear-spin-ccw-fast {
+  animation: gearSpinCCW 7.5s linear infinite;
+}
+
+.tecmec-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.tecmec-dot-pattern {
+  background-image: radial-gradient(rgba(191, 22, 25, 0.16) 1.25px, transparent 1.25px);
+  background-size: 18px 18px;
+}
