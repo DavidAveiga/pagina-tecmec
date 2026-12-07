@@ -48,7 +48,6 @@
     rgba(255, 255, 255, 0.16) 100%
   );
   backdrop-filter: blur(22px) saturate(165%);
-  -webkit-backdrop-filter: blur(22px) saturate(165%);
   border: 1px solid rgba(255, 255, 255, 0.34);
   box-shadow:
     0 12px 40px rgba(0, 0, 0, 0.32),
@@ -63,7 +62,6 @@
     rgba(255, 255, 255, 0.62) 100%
   );
   backdrop-filter: blur(18px) saturate(150%);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
   border: 1px solid rgba(255, 255, 255, 0.78);
   box-shadow:
     0 10px 32px rgba(28, 29, 29, 0.1),
@@ -76,8 +74,7 @@
     rgba(255, 255, 255, 0.62) 0%,
     rgba(255, 255, 255, 0.38) 100%
   );
-  backdrop-filter: blur(28px) saturate(185%);
-  -webkit-backdrop-filter: blur(28px) saturate(185%);
+  backdrop-filter: blur(26px) saturate(180%);
   border: 1px solid rgba(255, 255, 255, 0.72);
   box-shadow:
     0 18px 44px rgba(28, 29, 29, 0.16),
@@ -92,7 +89,6 @@
     rgba(28, 29, 29, 0.72) 100%
   );
   backdrop-filter: blur(22px) saturate(160%);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
   border: 1px solid rgba(255, 255, 255, 0.22);
   box-shadow:
     0 14px 38px rgba(0, 0, 0, 0.45),
@@ -106,7 +102,6 @@
     rgba(28, 29, 29, 0.74) 100%
   );
   backdrop-filter: blur(18px) saturate(170%);
-  -webkit-backdrop-filter: blur(18px) saturate(170%);
   border: 1px solid rgba(255, 255, 255, 0.26);
   box-shadow:
     0 10px 26px rgba(0, 0, 0, 0.4),
@@ -142,24 +137,20 @@
   animation: tecmecPopUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Desplegables fluidos: anima opacidad y desenfoque sobre el mismo elemento sin saltos */
+/* Desplegables fluidos sobre el mismo elemento sin valores inválidos de blur en keyframes */
 @keyframes slideDownFade {
   0% {
     opacity: 0;
-    backdrop-filter: blur(0px) saturate(100%);
-    -webkit-backdrop-filter: blur(0px) saturate(100%);
     transform: translateY(-6px);
   }
   100% {
     opacity: 1;
-    backdrop-filter: blur(28px) saturate(185%);
-    -webkit-backdrop-filter: blur(28px) saturate(185%);
     transform: translateY(0);
   }
 }
 
 .animate-slide-down {
-  animation: slideDownFade 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: slideDownFade 0.26s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @keyframes subPanelFade {
@@ -234,15 +225,13 @@
 .marquee-ltr {
   display: flex;
   width: max-content;
-  will-change: transform;
-  animation: marqueeLeftToRight 38s linear infinite;
+  animation: marqueeLeftToRight 32s linear infinite;
 }
 
 .marquee-rtl {
   display: flex;
   width: max-content;
-  will-change: transform;
-  animation: marqueeRightToLeft 34s linear infinite;
+  animation: marqueeRightToLeft 28s linear infinite;
 }
 
 @keyframes gearSpinCW {

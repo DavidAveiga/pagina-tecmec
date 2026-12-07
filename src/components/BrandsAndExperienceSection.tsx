@@ -74,18 +74,22 @@ export const BrandsAndExperienceSection: React.FC<BrandsAndExperienceSectionProp
                   <div
                     key={dup}
                     aria-hidden={dup === 1}
-                    className="flex items-center gap-14 sm:gap-20 pr-14 sm:pr-20 py-2 shrink-0"
+                    className="flex items-center gap-10 sm:gap-20 pr-10 sm:pr-20 py-2 shrink-0"
                   >
-                    {[...ENGINE_BRAND_ITEMS, ...ENGINE_BRAND_ITEMS].map((brand, idx) =>
+                    {ENGINE_BRAND_ITEMS.map((brand, idx) =>
                       brand.logo ? (
-                        <img
+                        <div
                           key={`${dup}-${brand.name}-${idx}`}
-                          src={encodeURI(brand.logo)}
-                          alt={brand.name}
-                          title={brand.name}
-                          loading="eager"
-                          className="h-14 sm:h-16 w-auto max-w-[180px] object-contain shrink-0 transition-transform duration-300 hover:scale-110"
-                        />
+                          className="h-12 sm:h-16 min-w-[96px] sm:min-w-[120px] flex items-center justify-center shrink-0"
+                        >
+                          <img
+                            src={encodeURI(brand.logo)}
+                            alt={brand.name}
+                            title={brand.name}
+                            loading="eager"
+                            className="max-h-full w-auto max-w-[140px] sm:max-w-[180px] object-contain block transition-transform duration-300 hover:scale-110"
+                          />
+                        </div>
                       ) : null
                     )}
                   </div>
@@ -109,22 +113,26 @@ export const BrandsAndExperienceSection: React.FC<BrandsAndExperienceSectionProp
               <div className="marquee-rtl">
                 {[0, 1].map((dup) => {
                   const logosOnly = CONTROL_BRAND_ITEMS.filter((b) => Boolean(b.logo));
-                  const repeated = [...logosOnly, ...logosOnly, ...logosOnly, ...logosOnly];
+                  const repeated = [...logosOnly, ...logosOnly];
                   return (
                     <div
                       key={dup}
                       aria-hidden={dup === 1}
-                      className="flex items-center gap-16 sm:gap-24 pr-16 sm:pr-24 py-2 shrink-0"
+                      className="flex items-center gap-12 sm:gap-24 pr-12 sm:pr-24 py-2 shrink-0"
                     >
                       {repeated.map((brand, idx) => (
-                        <img
+                        <div
                           key={`${dup}-${brand.name}-${idx}`}
-                          src={encodeURI(brand.logo!)}
-                          alt={brand.name}
-                          title={brand.name}
-                          loading="eager"
-                          className="h-14 sm:h-16 w-auto max-w-[200px] object-contain shrink-0 transition-transform duration-300 hover:scale-110"
-                        />
+                          className="h-12 sm:h-16 min-w-[96px] sm:min-w-[120px] flex items-center justify-center shrink-0"
+                        >
+                          <img
+                            src={encodeURI(brand.logo!)}
+                            alt={brand.name}
+                            title={brand.name}
+                            loading="eager"
+                            className="max-h-full w-auto max-w-[140px] sm:max-w-[200px] object-contain block transition-transform duration-300 hover:scale-110"
+                          />
+                        </div>
                       ))}
                     </div>
                   );
