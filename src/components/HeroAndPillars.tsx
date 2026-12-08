@@ -122,6 +122,9 @@ export const HeroAndPillars: React.FC<HeroAndPillarsProps> = () => {
 
             {/* Columna central: Logo grande + eslogan centrado debajo */}
             <div className="lg:col-span-6 flex flex-col items-center text-center space-y-4">
+              <h1 className="sr-only">
+                TEC-MEC H.R. — Mantenimiento de generadores eléctricos, grupos electrógenos y reacondicionamiento de motores en Quito y Ecuador
+              </h1>
               <div
                 className={`w-full flex justify-center transition-all duration-[1500ms] ease-out ${
                   heroVisible
@@ -131,7 +134,7 @@ export const HeroAndPillars: React.FC<HeroAndPillarsProps> = () => {
               >
                 <img
                   src="/LOGO_CLARO.svg"
-                  alt="TEC-MEC H.R."
+                  alt="TEC-MEC H.R. — Mantenimiento de generadores y reacondicionamiento de motores"
                   className="w-full max-w-[380px] sm:max-w-[500px] lg:max-w-[540px] h-auto drop-shadow-[0_12px_28px_rgba(0,0,0,0.7)] transition-transform duration-300 ease-out hover:scale-105 hover:-translate-y-1"
                 />
               </div>
