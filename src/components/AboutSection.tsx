@@ -122,11 +122,11 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ activeTab, onChangeT
     return () => cancelAnimationFrame(frame);
   }, [statsVisible]);
 
-  // Progresión bidireccional de los engranajes: uno desde la izquierda y otro desde la derecha
+  // Progresión bidireccional de los engranajes: uno desde la izquierda y otro desde la derecha (escala máx 1.0 para no invadir el texto)
   const easeOut = 1 - Math.pow(1 - armsProgress, 2);
   const leftX = -180 * (1 - easeOut);
   const rightX = 180 * (1 - easeOut);
-  const gearScale = 0.65 + 0.5 * easeOut;
+  const gearScale = 0.65 + 0.35 * easeOut;
 
   return (
     <section id="nosotros" className="bg-white overflow-hidden">
@@ -146,93 +146,55 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ activeTab, onChangeT
           </div>
         </div>
 
-        {/* Cuerpo ¿Quiénes Somos? con 3 engranajes grandes y unidos por lateral */}
+        {/* Cuerpo ¿Quiénes Somos? con grilla de 3 columnas para evitar que los engranajes tapen el texto en cualquier tamaño */}
         <div className="relative z-20 py-10 sm:py-14">
-          {/* Lateral izquierdo: 3 engranajes más grandes con ligera separación */}
-          <div
-            aria-hidden="true"
-            className="hidden lg:block pointer-events-none select-none absolute -left-36 xl:-left-44 2xl:-left-48 top-1/2 w-[450px] xl:w-[560px] 2xl:w-[660px] h-[450px] xl:h-[560px] 2xl:h-[660px] z-20"
-            style={{
-              transform: `translate3d(${leftX}px, -50%, 0) scale(${gearScale})`,
-              opacity: easeOut,
-              transition: 'transform 60ms linear, opacity 60ms linear',
-            }}
-          >
-            {/* Engranaje 1: Grande negro arriba-izquierda */}
-            <img
-              src="/ENGRANAJE_NEGRO.svg"
-              alt=""
-              className="absolute top-0 left-0 w-[58%] h-auto"
-              style={{
-                transform: `rotate(${scrollSpin * 180}deg)`,
-                transition: 'transform 60ms linear',
-              }}
-            />
-            {/* Engranaje 2: Mediano rojo medio-derecha */}
-            <img
-              src="/ENGRANAJE_ROJO.svg"
-              alt=""
-              className="absolute top-[25%] left-[50%] w-[44%] h-auto"
-              style={{
-                transform: `rotate(${-scrollSpin * 250}deg)`,
-                transition: 'transform 60ms linear',
-              }}
-            />
-            {/* Engranaje 3: Pequeño negro abajo */}
-            <img
-              src="/ENGRANAJE_NEGRO.svg"
-              alt=""
-              className="absolute top-[54%] left-[25%] w-[33%] h-auto"
-              style={{
-                transform: `rotate(${scrollSpin * 340}deg)`,
-                transition: 'transform 60ms linear',
-              }}
-            />
-          </div>
+          <div className="w-full grid grid-cols-1 lg:grid-cols-[1fr_minmax(0,520px)_1fr] xl:grid-cols-[1fr_minmax(0,640px)_1fr] 2xl:grid-cols-[1fr_minmax(0,720px)_1fr] items-center gap-4 xl:gap-6">
+            {/* Lateral izquierdo: 3 engranajes en su propia columna sin invadir el texto central */}
+            <div className="hidden lg:flex items-center justify-end pr-2 xl:pr-4 overflow-visible">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none select-none relative w-[145%] max-w-[620px] aspect-square shrink-0"
+                style={{
+                  transform: `translate3d(${leftX}px, 0, 0) scale(${gearScale})`,
+                  transformOrigin: 'right center',
+                  opacity: easeOut,
+                  transition: 'transform 60ms linear, opacity 60ms linear',
+                }}
+              >
+                {/* Engranaje 1: Grande negro arriba-izquierda */}
+                <img
+                  src="/ENGRANAJE_NEGRO.svg"
+                  alt=""
+                  className="absolute top-0 left-0 w-[58%] h-auto"
+                  style={{
+                    transform: `rotate(${scrollSpin * 180}deg)`,
+                    transition: 'transform 60ms linear',
+                  }}
+                />
+                {/* Engranaje 2: Mediano rojo medio-derecha */}
+                <img
+                  src="/ENGRANAJE_ROJO.svg"
+                  alt=""
+                  className="absolute top-[25%] left-[50%] w-[44%] h-auto"
+                  style={{
+                    transform: `rotate(${-scrollSpin * 250}deg)`,
+                    transition: 'transform 60ms linear',
+                  }}
+                />
+                {/* Engranaje 3: Pequeño negro abajo */}
+                <img
+                  src="/ENGRANAJE_NEGRO.svg"
+                  alt=""
+                  className="absolute top-[54%] left-[25%] w-[33%] h-auto"
+                  style={{
+                    transform: `rotate(${scrollSpin * 340}deg)`,
+                    transition: 'transform 60ms linear',
+                  }}
+                />
+              </div>
+            </div>
 
-          {/* Lateral derecho: 3 engranajes más grandes con ligera separación */}
-          <div
-            aria-hidden="true"
-            className="hidden lg:block pointer-events-none select-none absolute -right-36 xl:-right-44 2xl:-right-48 top-1/2 w-[450px] xl:w-[560px] 2xl:w-[660px] h-[450px] xl:h-[560px] 2xl:h-[660px] z-20"
-            style={{
-              transform: `translate3d(${rightX}px, -50%, 0) scale(${gearScale})`,
-              opacity: easeOut,
-              transition: 'transform 60ms linear, opacity 60ms linear',
-            }}
-          >
-            {/* Engranaje 1: Grande rojo arriba-derecha */}
-            <img
-              src="/ENGRANAJE_ROJO.svg"
-              alt=""
-              className="absolute top-0 right-0 w-[58%] h-auto"
-              style={{
-                transform: `rotate(${-scrollSpin * 180}deg)`,
-                transition: 'transform 60ms linear',
-              }}
-            />
-            {/* Engranaje 2: Mediano negro medio-izquierda */}
-            <img
-              src="/ENGRANAJE_NEGRO.svg"
-              alt=""
-              className="absolute top-[25%] right-[50%] w-[44%] h-auto"
-              style={{
-                transform: `rotate(${scrollSpin * 250}deg)`,
-                transition: 'transform 60ms linear',
-              }}
-            />
-            {/* Engranaje 3: Pequeño rojo abajo */}
-            <img
-              src="/ENGRANAJE_ROJO.svg"
-              alt=""
-              className="absolute top-[54%] right-[25%] w-[33%] h-auto"
-              style={{
-                transform: `rotate(${-scrollSpin * 340}deg)`,
-                transition: 'transform 60ms linear',
-              }}
-            />
-          </div>
-
-          <div className="relative z-30 mx-auto px-4 sm:px-6 lg:max-w-[520px] xl:max-w-[660px] 2xl:max-w-[760px] space-y-6">
+            <div className="relative z-30 w-full max-w-2xl lg:max-w-none mx-auto px-4 sm:px-6 lg:px-2 space-y-6">
             {/* Título principal con tipografía del sitio en una sola línea + ¿Quiénes Somos? */}
             <div className="space-y-2.5">
               <span className="inline-block text-xs sm:text-sm font-extrabold uppercase tracking-widest text-[#bf1619]">
@@ -332,6 +294,52 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ activeTab, onChangeT
                   alt=""
                   className="absolute top-[54%] right-[25%] w-[33%]"
                   style={{ transform: `rotate(${-scrollSpin * 340}deg)` }}
+                />
+              </div>
+            </div>
+            </div>
+
+            {/* Lateral derecho: 3 engranajes en su propia columna sin invadir el texto central */}
+            <div className="hidden lg:flex items-center justify-start pl-2 xl:pl-4 overflow-visible">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none select-none relative w-[145%] max-w-[620px] aspect-square shrink-0"
+                style={{
+                  transform: `translate3d(${rightX}px, 0, 0) scale(${gearScale})`,
+                  transformOrigin: 'left center',
+                  opacity: easeOut,
+                  transition: 'transform 60ms linear, opacity 60ms linear',
+                }}
+              >
+                {/* Engranaje 1: Grande rojo arriba-derecha */}
+                <img
+                  src="/ENGRANAJE_ROJO.svg"
+                  alt=""
+                  className="absolute top-0 right-0 w-[58%] h-auto"
+                  style={{
+                    transform: `rotate(${-scrollSpin * 180}deg)`,
+                    transition: 'transform 60ms linear',
+                  }}
+                />
+                {/* Engranaje 2: Mediano negro medio-izquierda */}
+                <img
+                  src="/ENGRANAJE_NEGRO.svg"
+                  alt=""
+                  className="absolute top-[25%] right-[50%] w-[44%] h-auto"
+                  style={{
+                    transform: `rotate(${scrollSpin * 250}deg)`,
+                    transition: 'transform 60ms linear',
+                  }}
+                />
+                {/* Engranaje 3: Pequeño rojo abajo */}
+                <img
+                  src="/ENGRANAJE_ROJO.svg"
+                  alt=""
+                  className="absolute top-[54%] right-[25%] w-[33%] h-auto"
+                  style={{
+                    transform: `rotate(${-scrollSpin * 340}deg)`,
+                    transition: 'transform 60ms linear',
+                  }}
                 />
               </div>
             </div>
